@@ -1,0 +1,56 @@
+[tool.poetry]
+name = "deps-tabular-layout"
+version = "1.0.0"
+description = "Tabular layout aggregate"
+authors = []
+readme = "README.md"
+packages = [{include = "deps_tabular_layout"}]
+
+[tool.poetry.dependencies]
+python = ">=3.9,<4.0"
+pydantic = "^2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^6.2.5"
+factory-boy = "^3.2.1"
+pytest-factoryboy = "^2.1.0"
+pytest-faker = "^2.0.0"
+pytest-mock = "^3.11.1"
+faker = "^19.3.1"
+mypy = "^1"
+isort = "~5.6.4"
+black = "~22.3.0"
+flake8 = "^6.1.0"
+wemake-python-styleguide = "^0.18"
+coverage = "^5.5"
+bandit = "^1.7.5"
+ipdb = "^0.13.13"
+flake8-commas-x = "^3.0.0"
+
+
+[tool.mypy]
+ignore_missing_imports = true
+follow_imports = "skip"
+follow_imports_for_stubs = false
+cache_dir = "/tmp/test_cache/.mypy_cache"
+strict_optional = false
+disable_error_code = ["attr-defined", "name-defined"]
+warn_no_return = false
+
+[tool.isort]
+profile = "black"
+skip_glob = ["vendors/*"]
+
+[tool.black]
+line-length = 120
+target-version = ['py39']
+exclude = '''
+(
+    .venv
+    | vendors
+)
+'''
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
